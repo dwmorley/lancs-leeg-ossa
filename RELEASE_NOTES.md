@@ -4,6 +4,10 @@
 Update this file before creating a new release tag.
 -->
 ---------------------------------------------------------------------
+## v1.4.1 (10-Dec-2026)
+
+- Fixes for failing STAC service while fetching MODIS, Terraclimate, DEM
+---------------------------------------------------------------------
 ## v1.4.0 (22-Sept-2026)
 
 - Parse check for missing pipe char in random effects formula

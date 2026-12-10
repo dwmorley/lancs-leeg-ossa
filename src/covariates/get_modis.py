@@ -112,32 +112,26 @@ def aggregate_ts(da_raster: xr.DataArray, method: str = "avg") -> Union[xr.DataA
 
 
 def get_collection(var: str) -> str:
-    """Connect to Microsoft Planetary Computer STAC API and find the MODIS collection.
-
-    Parameters
-    ----------
-    var : str
-        Variable name to search for in the collection assets (e.g. 'ET_500m').
-
-    Returns
-    -------
-        The MODIS collection ID.
-    """
+    """Find a MODIS collection containing the requested variable."""
+    # Discovery only reads public STAC metadata and asset names.
     catalog = pystac_client.Client.open(
         "https://planetarycomputer.microsoft.com/api/stac/v1",
-        modifier=planetary_computer.sign_inplace,
     )
 
-    collections = list(catalog.get_collections())
-    modis_collections = [c for c in collections if "modis" in c.id.lower()]
+    for collection in catalog.get_collections():
+        if "modis" not in collection.id.lower():
+            continue
 
-    for collection in modis_collections:
-        search = catalog.search(collections=[collection.id], max_items=1)
+        search = catalog.search(
+            collections=[collection.id],
+            max_items=1,
+        )
         item = next(search.items(), None)
-        if item and var in item.assets:
+
+        if item is not None and var in item.assets:
             return collection.id
 
-    raise Exception(f"Variable {var} not found in MODIS collections.")
+    raise ValueError(f"Variable {var!r} not found in MODIS collections.")
 
 
 def get_modis_points(
