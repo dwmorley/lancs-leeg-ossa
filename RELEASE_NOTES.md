@@ -4,9 +4,10 @@
 Update this file before creating a new release tag.
 -->
 ---------------------------------------------------------------------
-## v1.4.1 (10-Dec-2026)
+## v1.4.2 (10-Dec-2026)
 
 - Fixes for failing STAC service while fetching MODIS, Terraclimate, DEM
+- Note v1.4.1 seems to be a git tagging error so skipped
 ---------------------------------------------------------------------
 ## v1.4.0 (22-Sept-2026)
 
