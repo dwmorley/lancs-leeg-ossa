@@ -54,7 +54,7 @@ ENV R_HOME=/usr/lib/R
 RUN Rscript -e "\
     options(repos = c(CRAN = 'https://cran.r-project.org')); \
     options(Ncpus = parallel::detectCores()); \
-    install.packages('remotes'); \
+    install.packages(c('remotes', 'Rcpp')); \
     remotes::install_version('RcppEigen', version = '0.3.4.0.2', dependencies = FALSE, upgrade = 'never'); \
     stopifnot(packageVersion('RcppEigen') == '0.3.4.0.2'); \
     cran_pkgs <- c('MBA', 'AICcmodavg', 'spmodel', 'extRemes', 'fields'); \
