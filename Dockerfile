@@ -54,9 +54,12 @@ ENV R_HOME=/usr/lib/R
 RUN Rscript -e "\
     options(repos = c(CRAN = 'https://cran.r-project.org')); \
     options(Ncpus = parallel::detectCores()); \
-    cran_pkgs <- c('remotes', 'MBA', 'AICcmodavg', 'spmodel', 'extRemes', 'fields'); \
+    install.packages(c('remotes', 'Rcpp')); \
+    remotes::install_version('RcppEigen', version = '0.3.4.0.2', dependencies = FALSE, upgrade = 'never'); \
+    stopifnot(packageVersion('RcppEigen') == '0.3.4.0.2'); \
+    cran_pkgs <- c('MBA', 'AICcmodavg', 'spmodel', 'extRemes', 'fields'); \
     install.packages(cran_pkgs, dependencies = TRUE); \
-    deps <- c('assertthat', 'cli', 'clisymbols', 'generics', 'lifecycle', 'rlang', 'mvtnorm', 'fishMod', 'RcppEigen'); \
+    deps <- c('assertthat', 'cli', 'clisymbols', 'generics', 'lifecycle', 'rlang', 'mvtnorm', 'fishMod'); \
     install.packages(deps, dependencies = TRUE); \
     remotes::install_github('pbs-assess/sdmTMB@v0.6.0', dependencies = TRUE, upgrade = 'never', type = 'source'); \
     library(sdmTMB); \
